@@ -1,0 +1,9 @@
+ACTUALIZACIÓN: TRES RONDAS Y CINEMÁTICA DE DERROTA
+- 100 soles iniciales; 60 segundos de preparación antes del primer zombi.
+- Ronda 1: 6 normales, 16 segundos entre llegadas, sin aviso de gran horda.
+- Ronda 2: primer abanderado a 2:55, 10 enemigos en total (3 conos, 1 cubeta, 5 normales y 1 bandera).
+- Ronda 3: primer abanderado a 4:50, 14 enemigos (5 conos, 3 cubetas, 5 normales y 1 bandera); último enemigo cerca de 5:46. La victoria requiere eliminar a todos.
+- Barra inferior derecha: oculta hasta que el primer zombi entra en pantalla, banderas se levantan con su abanderado y avance de derecha a izquierda.
+- Derrota: cámara hacia la casa, zombi camina a la puerta, apertura con sprite de atlas, entrada, grito y mordidas, música de derrota y título sin botones; reinicio automático a los 5.5 segundos del título.
+- Capas ordenadas por fila de arriba abajo. Nuevo sprite LIIET con proporción original y transición suave del césped.
+- Se verificó compilación con JDK 21, cronograma de generación, ausencia de barra al inicio, transición de derrota y reinicio mediante prueba Java. Se renderizaron imágenes de prueba. El entorno no dispone de dispositivo de audio; comprobar mezcla y dificultad en una partida manual en NetBeans.

@@ -1,0 +1,4 @@
+PLANTAS VS ZOMBIES - PROYECTO FINAL
+Abre la carpeta PvZ en NetBeans y ejecuta con JDK 21.
+Consulta README.md para controles, estructura y cambios definitivos.
+Las clases están en src/PvZ y tienen comentarios en español.

@@ -1,0 +1,106 @@
+classDiagram
+ direction TB
+ class Actualizable {
+   <<interface>>
+   +actualizar(Juego juego) void
+ }
+ class Dibujable {
+   <<interface>>
+   +dibujar(Graphics2D g) void
+ }
+ class Entidad {
+   <<abstract>>
+   -double x
+   -double y
+   -int vida
+   +getVida() int
+   +estaVivo() boolean
+   +recibirDanio(int danio) void
+   #moverX(double dx) void
+ }
+ class Planta {
+   <<abstract>>
+   -int fila
+   -int columna
+   -int costo
+   +getCosto() int
+   +getFila() int
+   +getColumna() int
+ }
+ class Zombie {
+   <<abstract>>
+   -int fila
+   -double velocidad
+   -int danio
+   +getFila() int
+   +actualizar(Juego juego) void
+ }
+ class Juego {
+   -Planta[][] tablero
+   -List~Zombie~ zombies
+   -List~Proyectil~ proyectiles
+   -List~Sol~ listaSoles
+   -int soles
+   -boolean terminado
+   +iniciar() void
+   +nuevaPartida() void
+   +zombieLlego(Zombie zombie) void
+ }
+ class Pala {
+   -boolean seleccionada
+   +quitarPlanta(Planta[][] tablero, int fila, int columna) boolean
+ }
+ class Podadora {
+   -int fila
+   -boolean utilizada
+   -boolean activa
+   +activar() boolean
+   +estaUtilizada() boolean
+ }
+ class Oleada {
+   -int numero
+   -int cantidad
+   -int generados
+   +actualizar(Random random) Zombie
+   +agotada() boolean
+ }
+ class AudioJuego {
+   -boolean habilitado
+   +musica(boolean activa) void
+   +efecto(String nombre) void
+   +alternar() void
+ }
+ Actualizable <|.. Entidad
+ Dibujable <|.. Entidad
+ Actualizable <|.. Sol
+ Dibujable <|.. Sol
+ Actualizable <|.. Podadora
+ Dibujable <|.. Podadora
+ Entidad <|-- Planta
+ Entidad <|-- Zombie
+ Entidad <|-- Proyectil
+ Planta <|-- Girasol
+ Planta <|-- Lanzaguisantes
+ Planta <|-- Nuez
+ Planta <|-- Mina
+ Zombie <|-- ZombieNormal
+ Zombie <|-- ZombieCono
+ Zombie <|-- ZombieBalde
+ JPanel <|-- Juego
+ ActionListener <|.. Juego
+ Main ..> Juego
+ Juego *-- "0..45" Planta
+ Juego *-- "0..*" Zombie
+ Juego *-- "0..*" Proyectil
+ Juego *-- "0..*" Sol
+ Juego *-- "5" Podadora
+ Juego *-- Pala
+ Juego *-- Oleada
+ Juego *-- AudioJuego
+ Oleada ..> Zombie : genera
+ Pala ..> Planta : elimina
+ Podadora ..> Zombie : elimina
+ Lanzaguisantes ..> Proyectil : crea
+ Girasol ..> Sol : crea
+ Planta ..> Animacion
+ Animacion ..> Recursos
